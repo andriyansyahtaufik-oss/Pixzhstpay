@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment pixzhost</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-image: url('https://files.catbox.moe/4ij2nr.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        header {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .payment-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f1f1;
+        }
+        
+        .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .dana-icon {
+            background: linear-gradient(135deg, #00a9f1, #0086d6);
+        }
+        
+        .gopay-icon {
+            background: linear-gradient(135deg, #00aa13, #008c10);
+        }
+        
+        .payment-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        
+        .payment-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-label i {
+            margin-right: 8px;
+            width: 20px;
+        }
+        
+        .detail-value {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .copy-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .copy-btn i {
+            margin-right: 8px;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+        }
+        
+        .instructions h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions h2 i {
+            margin-right: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .note {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #f1c40f;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            background-color: rgba(44, 62, 80, 0.85);
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .payment-card {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-credit-card"></i> Pembayaran</h1>
+            <p class="subtitle">Silahkan pilih metode pembayaran di bawah ini</p>
+            <p>Gunakan metode pembayaran yang paling mudah untuk Anda</p>
+        </header>
+        
+        <div class="payment-methods">
+            <div class="payment-card">
+                <div class="card-header">
+                    <div class="icon dana-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h2 class="payment-title">DANA</h2>
+                </div>
+                
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <i class="fas fa-phone-alt"></i> Nomor:
+                        </div>
+                        <div class="detail-value" id="dana-number">085810250543</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <i class="fas fa-user"></i> Atas Nama:
+                        </div>
+                        <div class="detail-value">TARI</div>
+                    </div>
+                </div>
+                
+                <button class="copy-btn" id="copy-dana">
+                    <i class="far fa-copy"></i> Salin Nomor DANA
+                </button>
+            </div>
+            
+            <div class="payment-card">
+                <div class="card-header">
+                    <div class="icon gopay-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2 class="payment-title">GoPay</h2>
+                </div>
+                
+                <div class="payment-details">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <i class="fas fa-phone-alt"></i> Nomor:
+                        </div>
+                        <div class="detail-value" id="gopay-number">083847155097</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <i class="fas fa-user"></i> Atas Nama:
+                        </div>
+                        <div class="detail-value">MUHAMMAD TAUFIK ANDRIANSYAH</div>
+                    </div>
+                </div>
+                
+                <button class="copy-btn" id="copy-gopay">
+                    <i class="far fa-copy"></i> Salin Nomor GoPay
+                </button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> Cara Pembayaran</h2>
+            <ol>
+                <li>Pilih metode pembayaran (DANA atau GoPay)</li>
+                <li>Klik tombol "Salin Nomor" untuk menyalin nomor tujuan pembayaran</li>
+                <li>Buka aplikasi DANA atau GoPay di ponsel Anda</li>
+                <li>Tempel nomor yang telah disalin atau masukkan secara manual</li>
+                <li>Masukkan nominal pembayaran yang sesuai</li>
+                <li>Konfirmasi pembayaran dan simpan bukti transaksi</li>
+            </ol>
+            
+            <div class="note">
+                <i class="fas fa-exclamation-circle"></i> Setelah melakukan pembayaran, harap konfirmasi dengan mengirimkan bukti transfer kepada kami.
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Pembayaran Tari & Taufik | Terima kasih atas kepercayaan Anda</p>
+        </footer>
+    </div>
+    
+    <div class="success-message" id="success-message">
+        <i class="fas fa-check-circle"></i> Nomor berhasil disalin!
+    </div>
+    
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text, elementId) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Tampilkan pesan sukses
+                const successMsg = document.getElementById('success-message');
+                successMsg.style.display = 'block';
+                
+                // Sembunyikan pesan setelah 3 detik
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 3000);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+                alert('Gagal menyalin nomor. Silakan salin secara manual.');
+            });
+        }
+        
+        // Event listener untuk tombol salin DANA
+        document.getElementById('copy-dana').addEventListener('click', function() {
+            const danaNumber = document.getElementById('dana-number').textContent;
+            copyToClipboard(danaNumber, 'dana-number');
+        });
+        
+        // Event listener untuk tombol salin GoPay
+        document.getElementById('copy-gopay').addEventListener('click', function() {
+            const gopayNumber = document.getElementById('gopay-number').textContent;
+            copyToClipboard(gopayNumber, 'gopay-number');
+        });
+        
+        // Efek hover untuk kartu pembayaran
+        const paymentCards = document.querySelectorAll('.payment-card');
+        paymentCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
